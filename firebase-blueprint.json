@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "smtpConfig": {
+      "title": "SmtpConfig",
+      "description": "SMTP Outgoing server configurations",
+      "type": "object",
+      "properties": {
+        "host": { "type": "string" },
+        "port": { "type": "integer" },
+        "secure": { "type": "boolean" },
+        "user": { "type": "string" },
+        "pass": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromEmail": { "type": "string" }
+      },
+      "required": ["host", "port", "secure", "user", "pass", "fromName", "fromEmail"]
+    },
+    "contact": {
+      "title": "EmailContact",
+      "description": "Subscribed or unsubscribed mailing contact",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "tags": { "type": "array" },
+        "status": { "type": "string", "enum": ["subscribed", "unsubscribed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "tags", "status", "createdAt"]
+    },
+    "campaign": {
+      "title": "Campaign",
+      "description": "Email campaign with A/B testing details and dispatch metrics",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "sending", "completed", "failed"] },
+        "subjectA": { "type": "string" },
+        "bodyA": { "type": "string" },
+        "blocksA": { "type": "array" },
+        "isABTest": { "type": "boolean" },
+        "subjectB": { "type": "string" },
+        "bodyB": { "type": "string" },
+        "scheduledAt": { "type": "string" },
+        "sentAt": { "type": "string" },
+        "totalContacts": { "type": "integer" },
+        "deliveredCount": { "type": "integer" },
+        "opensCount": { "type": "integer" },
+        "clicksCount": { "type": "integer" },
+        "bouncesCount": { "type": "integer" },
+        "logs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "subjectA", "bodyA", "isABTest", "totalContacts", "deliveredCount", "opensCount", "clicksCount", "bouncesCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{uid}/settings/smtpConfig": {
+      "schema": "smtpConfig",
+      "description": "User custom SMTP settings document"
+    },
+    "users/{uid}/contacts/{contactId}": {
+      "schema": "contact",
+      "description": "User specific mailing contacts collection"
+    },
+    "users/{uid}/campaigns/{campaignId}": {
+      "schema": "campaign",
+      "description": "User specific marketing email campaigns collection"
+    }
+  }
+}

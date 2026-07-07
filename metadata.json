@@ -1,0 +1,6 @@
+{
+  "name": "AI Email Marketing Automation",
+  "description": "A high-performance full-stack email marketing automation suite featuring drag-and-drop templates, real-time click/open tracking, custom SMTP server configuration, and Gemini AI copywriting assistants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
